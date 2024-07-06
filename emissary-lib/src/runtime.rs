@@ -18,6 +18,8 @@
 
 use futures::{AsyncRead, AsyncWrite, Future};
 
+use core::time::Duration;
+
 pub trait TcpStream: AsyncRead + AsyncWrite + Unpin + Send + Sized {
     fn connect(address: &str) -> impl Future<Output = Option<Self>>;
     fn close(&mut self) -> impl Future<Output = ()>;
@@ -36,4 +38,7 @@ pub trait Runtime: Clone {
     where
         F: Future + Send + 'static,
         F::Output: Send;
+
+    // TODO: return `Duration` without option
+    fn time_since_epoch() -> Option<Duration>;
 }

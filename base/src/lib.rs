@@ -29,8 +29,11 @@ pub use error::Error;
 mod config;
 mod crypto;
 mod error;
+mod i2np;
+mod netdb;
 mod primitives;
 mod transports;
+mod tunnel;
 
 pub mod router;
 pub mod runtime;

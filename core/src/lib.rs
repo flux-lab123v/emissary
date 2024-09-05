@@ -32,6 +32,7 @@ mod crypto;
 mod error;
 mod netdb;
 mod router_storage;
+mod session;
 mod subsystem;
 mod transports;
 mod tunnel;

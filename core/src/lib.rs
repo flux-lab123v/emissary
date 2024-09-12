@@ -31,6 +31,7 @@ mod config;
 mod crypto;
 mod error;
 mod netdb;
+mod protocol;
 mod router_storage;
 mod session;
 mod subsystem;

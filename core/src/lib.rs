@@ -29,6 +29,7 @@ pub use error::Error;
 
 mod config;
 mod crypto;
+mod destination;
 mod error;
 mod netdb;
 mod router_storage;

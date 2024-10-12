@@ -24,13 +24,14 @@ extern crate alloc;
 
 pub type Result<T> = core::result::Result<T, Error>;
 
-pub use config::{Config, Ntcp2Config};
+pub use config::{Config, I2cpConfig, Ntcp2Config};
 pub use error::Error;
 
 mod config;
 mod crypto;
 mod destination;
 mod error;
+mod i2cp;
 mod netdb;
 mod router_storage;
 mod subsystem;

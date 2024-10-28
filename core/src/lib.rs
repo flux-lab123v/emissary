@@ -42,5 +42,6 @@ mod util;
 
 pub mod i2np;
 pub mod primitives;
+pub mod protocol;
 pub mod router;
 pub mod runtime;

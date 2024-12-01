@@ -28,6 +28,7 @@ export class I2pd implements Router {
   name: string;
   log: string;
   floodfill: boolean;
+  hash: null | string;
   host: null | string;
   config: null | string;
   path: null | string;
@@ -38,6 +39,7 @@ export class I2pd implements Router {
     this.log = log;
     this.floodfill = floodfill;
 
+    this.hash = null;
     this.host = null;
     this.config = null;
     this.path = null;
@@ -49,6 +51,8 @@ export class I2pd implements Router {
   }
 
   setHost(host: string): void {
+    console.log(`assign ${host} for ${this.name}`);
+
     this.host = host;
   }
 
@@ -92,9 +96,9 @@ export class I2pd implements Router {
     await container.destroy();
 
     let routerInfo = new Uint8Array(await fs.readFile(`${path}/router.info`));
-    let routerHash = getRouterHash(routerInfo.subarray(0, 391));
+    this.hash = getRouterHash(routerInfo.subarray(0, 391));
 
-    return { name: this.name, hash: routerHash, info: routerInfo };
+    return { name: this.name, hash: this.hash, info: routerInfo };
   }
 
   async populateNetDb(routerInfos: RouterInfo[]): Promise<void> {
@@ -112,7 +116,7 @@ export class I2pd implements Router {
   async start(): Promise<void> {
     if (!this.path || !this.host) throw new Error("path or host not set");
 
-    console.log(`starting ${this.name}...`);
+    console.log(`starting ${this.name} (${this.hash})`);
 
     this.container = new Container("i2pd", this.name, this.path, this.host);
     await this.container.create([`${this.path}:/var/lib/i2pd`], {}, {}, [
@@ -133,11 +137,11 @@ export async function buildI2pd() {
   await create(
     {
       gzip: true,
-      file: "/tmp/i2p-simnet/i2pd.tar",
+      file: "/tmp/eepnet/i2pd.tar",
       cwd: "resources/",
     },
-    ["Dockerfile.i2pd", "range.patch"],
+    ["Dockerfile.i2pd", "i2pd.patch"],
   );
 
-  await new Image("i2pd", "/tmp/i2p-simnet/i2pd.tar").build("Dockerfile.i2pd");
+  await new Image("i2pd", "/tmp/eepnet/i2pd.tar").build("Dockerfile.i2pd");
 }

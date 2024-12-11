@@ -155,7 +155,7 @@ impl TcpListener<TokioTcpStream> for TokioTcpListener {
             .map(|listener| TokioTcpListener(listener))
     }
 
-    fn poll_accept(&self, cx: &mut Context<'_>) -> Poll<Option<TokioTcpStream>> {
+    fn poll_accept(&mut self, cx: &mut Context<'_>) -> Poll<Option<TokioTcpStream>> {
         match futures::ready!(self.0.poll_accept(cx)) {
             Err(_) => return Poll::Ready(None),
             Ok((stream, _)) => return Poll::Ready(Some(TokioTcpStream::new(stream))),

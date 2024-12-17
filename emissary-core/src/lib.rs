@@ -43,6 +43,7 @@ mod i2cp;
 mod netdb;
 mod profile;
 mod sam;
+mod shutdown;
 mod subsystem;
 mod transports;
 mod tunnel;

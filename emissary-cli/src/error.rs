@@ -26,4 +26,7 @@ pub enum Error {
 
     #[error("Custom error: `{0}`")]
     Custom(String),
+
+    #[error("Yosemite: `{0}`")]
+    Yosemite(#[from] yosemite::Error),
 }
